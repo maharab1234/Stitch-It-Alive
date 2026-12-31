@@ -145,3 +145,5 @@ shown as flat stitching in the corner.
 ## GitHub
 
 The extracted folder is ready to be initialized as a Git repository. Build output and local dependency downloads are excluded by `.gitignore`; source files and project configuration are the files to commit.
+
+Member 1 — Maharab Hasan: sewing gameplay (2D board, needle, levels, championship).
