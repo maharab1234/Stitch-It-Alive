@@ -1,19 +1,38 @@
-# Stitch It Alive!
+<div align="center">
+
+# 🧵 Stitch It Alive!
+
+[![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?style=flat-square&logo=cplusplus&logoColor=white)](https://isocpp.org/)
+[![OpenGL 3.3 Core](https://img.shields.io/badge/OpenGL-3.3%20Core-5586A2?style=flat-square&logo=opengl&logoColor=white)](https://www.opengl.org/)
+[![CMake](https://img.shields.io/badge/CMake-3.16%2B-064F8C?style=flat-square&logo=cmake&logoColor=white)](https://cmake.org/)
+[![GLFW](https://img.shields.io/badge/GLFW-vendored-2C3E50?style=flat-square)](https://www.glfw.org/)
+[![GLM](https://img.shields.io/badge/GLM-vendored-6B4FBB?style=flat-square)](https://glm.g-truc.net/)
+
+</div>
 
 Stitch It Alive! is an interactive Computer Graphics project inspired by Nakshi Kantha embroidery. The player guides a sewing needle along dashed stitch paths on a woven quilt. Completing five patterns activates animated 3D celebration scenes featuring a flower, fish, butterfly, heart, and bird.
 
 The project uses C++17, OpenGL 3.3 Core, GLFW, GLAD, and GLM with CMake. It is provided in two editions: `MAIN.cpp`, a complete single-file application including the camera helper, and the modular edition in `src/`, organized into smaller modules by responsibility.
 
+| Technology | Purpose |
+|---|---|
+| 🔵 C++17 | Application language |
+| 🟢 OpenGL 3.3 Core | Rendering |
+| 🟡 GLFW | Window creation and input |
+| ⚪ GLAD | OpenGL function loader |
+| 🟣 GLM | Mathematics (vectors, matrices) |
+| 🔴 CMake | Build configuration |
+
 ## Contents
 
-- [Features](#features)
-- [How to Play](#how-to-play)
-- [Championship Scoring](#championship-scoring)
-- [Course Topics Covered](#course-topics-covered)
-- [Build and Run](#build-and-run)
-- [Testing](#testing)
-- [Project Structure](#project-structure)
-- [Team](#team)
+- ✨ [Features](#features)
+- 🎮 [How to Play](#how-to-play)
+- 🏆 [Championship Scoring](#championship-scoring)
+- 🎓 [Course Topics Covered](#course-topics-covered)
+- 🔨 [Build and Run](#build-and-run)
+- 🧪 [Testing](#testing)
+- 🗂️ [Project Structure](#project-structure)
+- 👥 [Team](#team)
 
 ## Features
 
@@ -91,7 +110,8 @@ The mouse steers the needle for both players, so a match can be played with the 
 
 ## Build and Run
 
-All libraries (GLFW, GLAD, GLM) are contained in `external/`. No internet connection or Python installation is required to build the project.
+> [!NOTE]
+> All libraries (GLFW, GLAD, GLM) are contained in `external/`. No internet connection or Python installation is required to build the project.
 
 1. Install Visual Studio 2022 with **Desktop development with C++**.
 2. Open the project folder using **File > Open > Folder**.
