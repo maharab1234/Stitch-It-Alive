@@ -168,21 +168,30 @@ Remaining project modules (Member 2):
 
 | File | Description |
 |---|---|
-| `src/main.cpp` | Application initialization and main loop |
+| `src/main.cpp` | Application initialization, main loop and cleanup |
 | `src/frame.cpp` | Drawing of the current screen |
-| `src/mesh_types.h` | Mesh structures and vertex array helpers |
+| `src/hud.cpp` | Score, lives, time and hint bar |
+| `src/menus.cpp` | Menu and help screens |
+| `src/mesh_types.h` | Mesh structure and vertex array helpers |
 | `src/basic_camera.h` | Look-at camera class |
-| `src/math_utils.cpp` | Colour and transformation mathematics |
+| `src/math_utils.cpp` | Colour and matrix helpers |
 | `src/meshes.cpp` | Cube, sphere, pyramid, plane and cylinder meshes |
 | `src/shaders.cpp` | GLSL shader sources for ambient, diffuse and specular lighting |
 | `src/textures.cpp` | Procedural cloth and noise textures |
 | `src/drawing_3d.cpp` | 3D board, spools, lights and shadow |
 | `src/celebration_nature.cpp` | Flower, heart and bird celebration scenes |
 | `src/celebration_creatures.cpp` | Fish, butterfly and bee celebration scenes |
-| `src/celebration_screen.cpp` | Celebration screen logic and confetti |
-| `src/kit_corner.cpp` | Animated 3D corner decoration on the menu |
-| `src/menus.cpp` | Menu and help screens |
-| `src/hud.cpp` | Score, lives, time and hint bar |
+| `src/celebration_screen.cpp` | "Alive" celebration screen logic and confetti |
+| `src/kit_corner.cpp` | Animated 3D cube-sphere corner on the menu |
+
+Build support files:
+
+| File | Description |
+|---|---|
+| `MAIN.cpp` | Complete single-file edition, generated from `src/` |
+| `tools/make_single_file.py` | Generates `MAIN.cpp` from the modules in `src/` |
+| `tools/single_file_banner.txt` | Banner text used by `make_single_file.py` |
+| `.github/workflows/ci.yml` | Automatic build check on GitHub |
 
 ## Team
 
