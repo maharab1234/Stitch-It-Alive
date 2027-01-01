@@ -31,6 +31,7 @@ The project uses C++17, OpenGL 3.3 Core, GLFW, GLAD, and GLM with CMake. The sou
 - 🎓 [Course Topics Covered](#course-topics-covered)
 - 🔨 [Build and Run](#build-and-run)
 - 🧪 [Testing](#testing)
+- 📁 [Repository Files](#repository-files)
 - 🗂️ [Project Structure](#project-structure)
 - 👥 [Team](#team)
 
@@ -147,6 +148,18 @@ ctest --test-dir build -C Release --output-on-failure
 |---|---|
 | `undo_state_test` | Verifies that undo restores the previous game state from a snapshot |
 | `championship_test` | Verifies turns, fresh boards, scoring, winner determination, and totals |
+
+## Repository Files
+
+Every file outside `external/` is listed here, followed by the vendored libraries. The files in `src/` are described by member in [Project Structure](#project-structure), and the test files are described in [Testing](#testing).
+
+| File | Description |
+|---|---|
+| `README.md` | Project documentation |
+| `CMakeLists.txt` | CMake build configuration for the application and the tests |
+| `.gitignore` | Ignored build outputs and editor files |
+| `MAIN.cpp` | Complete single-file edition of the project |
+| `.github/workflows/ci.yml` | GitHub Actions workflow that builds the project and runs the tests |
 
 ## Project Structure
 
