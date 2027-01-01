@@ -12,7 +12,7 @@
 
 Stitch It Alive! is an interactive Computer Graphics project inspired by Nakshi Kantha embroidery. The player guides a sewing needle along dashed stitch paths on a woven quilt. Completing five patterns activates animated 3D celebration scenes featuring a flower, fish, butterfly, heart, and bird.
 
-The project uses C++17, OpenGL 3.3 Core, GLFW, GLAD, and GLM with CMake. The source code lives in `src/`, organized into smaller modules by responsibility.
+The project uses C++17, OpenGL 3.3 Core, GLFW, GLAD, and GLM with CMake. The source code lives in `src/`, organized into smaller modules by responsibility. A complete single-file edition, `MAIN.cpp`, is also included at the repository root.
 
 | Technology | Purpose |
 |---|---|
@@ -133,11 +133,11 @@ ctest --test-dir build -C Release --output-on-failure
 | `undo_state_test` | Undo snapshot test |
 | `championship_test` | Championship scoring test |
 
-Build output and local dependency downloads are excluded by `.gitignore`; source files and project configuration are maintained in the repository.
+The CMake build compiles the modular edition in `src/`; `MAIN.cpp` is kept at the repository root as a standalone single-file copy of the complete project. Build output and local dependency downloads are excluded by `.gitignore`; source files and project configuration are maintained in the repository.
 
 ## Testing
 
-The automated tests check the undo and championship logic without opening a window:
+The automated tests check the undo and championship logic without opening a window. The GitHub Actions workflow in `.github/workflows/ci.yml` builds the project and runs the same tests on every push and pull request:
 
 ```powershell
 ctest --test-dir build -C Release --output-on-failure
@@ -159,6 +159,7 @@ STITCH_IT_ALIVE/
 │   └── workflows/
 │       └── ci.yml           # GitHub Actions build and test workflow
 ├── external/                # Vendored GLAD, GLFW and GLM libraries
+├── MAIN.cpp                 # Complete single-file edition
 ├── tests/
 │   ├── undo_state_test.cpp    # Undo and snapshot tests
 │   └── championship_test.cpp  # Turn, scoring, winner, and total tests
@@ -239,6 +240,7 @@ Build support files:
 
 | File | Description |
 |---|---|
+| `MAIN.cpp` | Complete single-file edition of the project |
 | `.github/workflows/ci.yml` | Automatic build check on GitHub |
 
 ## Team

@@ -11,6 +11,9 @@ Makefile
 *.o
 *.obj
 *.exe
+*.pdb
+*.ilk
+x64/
 
 # Editor and operating-system files
 .vs/
