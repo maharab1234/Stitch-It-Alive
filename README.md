@@ -262,7 +262,6 @@ Build support files:
 
 | File | Description |
 |---|---|
-| `MAIN.cpp` | Complete single-file edition of the project |
 | `.github/workflows/ci.yml` | Automatic build check on GitHub |
 
 ## Team
