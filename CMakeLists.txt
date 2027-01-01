@@ -25,14 +25,7 @@ add_library(glm::glm ALIAS glm_headers)
 
 if(MSVC)
     add_compile_options(/utf-8)
-    set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT stitch_it_alive_single)
 endif()
-
-# Complete single-file edition. MAIN.cpp includes the camera helper and all
-# application code; only the external graphics libraries are required.
-add_executable(stitch_it_alive_single
-    MAIN.cpp
-)
 
 # Modular edition, organized by responsibility.
 set(STITCH_IT_ALIVE_MODULAR_SOURCES
@@ -73,7 +66,7 @@ add_executable(stitch_it_alive
 )
 target_include_directories(stitch_it_alive PRIVATE src)
 
-foreach(target IN ITEMS stitch_it_alive_single stitch_it_alive)
+foreach(target IN ITEMS stitch_it_alive)
     target_link_libraries(${target} PRIVATE glad)
     if(TARGET glfw)
         target_link_libraries(${target} PRIVATE glfw)
@@ -84,7 +77,7 @@ foreach(target IN ITEMS stitch_it_alive_single stitch_it_alive)
 endforeach()
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-    foreach(target IN ITEMS stitch_it_alive_single stitch_it_alive)
+    foreach(target IN ITEMS stitch_it_alive)
         target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
     endforeach()
 endif()
