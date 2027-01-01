@@ -5,6 +5,9 @@
 
 #include "kantha_common.h"
 
+// Draws the small 3D sewing kit into the bottom-right corner of the
+// menu. A scissor rectangle clips the corner viewport, and the normal
+// camera matrices are restored before returning to the 2D menu.
 void renderKitCorner(float t) {
     if (!g_lit.ID || g_fbW <= 0 || g_fbH <= 0) return;
     int cw = max(1, (int)(g_fbW * 0.30f)), ch = max(1, (int)(g_fbH * 0.42f));

@@ -9,6 +9,8 @@ void drawHUD() {
     if (g_levels.empty()) return;
     const LevelDef& L = g_levels[(size_t)g_levelIndex];
     int total = (int)L.path.size();
+    // Progress is 0-based (g_progress - 1); max(1, ...) guards the
+    // percentage against a one-point path dividing by zero.
     int pct = (int)(100.0f * (g_progress - 1) / max(1, total - 1));
     int spools = (int)g_spoolsGot[0] + (int)g_spoolsGot[1] + (int)g_spoolsGot[2];
     char buf[96];

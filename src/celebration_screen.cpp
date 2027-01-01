@@ -19,6 +19,7 @@ void drawCelebrateOverlay() {
     drawTextCentered(footer, 0.0f, -3.20f, fitScale(footer, 0.044f, 10.5f), cream);
 
     // Falling confetti flecks in the palette of the completed design.
+    // Positions wrap with fmodf, so the fall loops without any state.
     for (int i = 0; i < 48; ++i) {
         float x = -6.2f + fmodf(i * 1.73f, 12.4f);
         float y = 3.4f - fmodf(g_celebrateTime * (0.65f + (i % 5) * 0.14f) + i * 0.53f, 7.0f);
@@ -52,6 +53,7 @@ void renderCelebrate() {
     glEnable(GL_DEPTH_TEST);
     glClear(GL_DEPTH_BUFFER_BIT);
     float t = g_celebrateTime;
+    // The level being finished chooses which creature comes alive.
     AliveType kind = g_levels.empty() ? ALIVE_FLOWER : g_levels[(size_t)g_levelIndex].alive;
     switch (kind) {
         case ALIVE_FISH:      drawAliveFish(t); break;
