@@ -137,7 +137,7 @@ The CMake build compiles the modular edition in `src/`; `MAIN.cpp` is kept at th
 
 ## Testing
 
-The automated tests check the undo and championship logic without opening a window:
+The automated tests check the undo and championship logic without opening a window. The GitHub Actions workflow in `.github/workflows/ci.yml` builds the project and runs the same tests on every push and pull request:
 
 ```powershell
 ctest --test-dir build -C Release --output-on-failure
