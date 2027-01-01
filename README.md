@@ -12,7 +12,7 @@
 
 Stitch It Alive! is an interactive Computer Graphics project inspired by Nakshi Kantha embroidery. The player guides a sewing needle along dashed stitch paths on a woven quilt. Completing five patterns activates animated 3D celebration scenes featuring a flower, fish, butterfly, heart, and bird.
 
-The project uses C++17, OpenGL 3.3 Core, GLFW, GLAD, and GLM with CMake. The source code lives in `src/`, organized into smaller modules by responsibility.
+The project uses C++17, OpenGL 3.3 Core, GLFW, GLAD, and GLM with CMake. The source code lives in `src/`, organized into smaller modules by responsibility. A complete single-file edition, `MAIN.cpp`, is also included at the repository root.
 
 | Technology | Purpose |
 |---|---|
