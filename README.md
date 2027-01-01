@@ -159,6 +159,7 @@ STITCH_IT_ALIVE/
 │   └── workflows/
 │       └── ci.yml           # GitHub Actions build and test workflow
 ├── external/                # Vendored GLAD, GLFW and GLM libraries
+├── MAIN.cpp                 # Complete single-file edition
 ├── tests/
 │   ├── undo_state_test.cpp    # Undo and snapshot tests
 │   └── championship_test.cpp  # Turn, scoring, winner, and total tests
