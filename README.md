@@ -161,6 +161,14 @@ Every file outside `external/` is listed here, followed by the vendored librarie
 | `MAIN.cpp` | Complete single-file edition of the project |
 | `.github/workflows/ci.yml` | GitHub Actions workflow that builds the project and runs the tests |
 
+### Vendored libraries
+
+| Directory | Contents |
+|---|---|
+| `external/glad/` | OpenGL function loader (generated C source and headers) |
+| `external/glfw/` | GLFW windowing and input library |
+| `external/glm/` | GLM mathematics library (header-only) |
+
 ## Project Structure
 
 ```text
