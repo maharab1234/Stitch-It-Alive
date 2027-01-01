@@ -18,7 +18,7 @@ jobs:
             libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev
 
       - name: Configure CMake
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DGLFW_BUILD_WAYLAND=OFF -DGLFW_BUILD_X11=ON
 
       - name: Build modular edition
         run: cmake --build build --parallel
