@@ -133,7 +133,7 @@ ctest --test-dir build -C Release --output-on-failure
 | `undo_state_test` | Undo snapshot test |
 | `championship_test` | Championship scoring test |
 
-Build output and local dependency downloads are excluded by `.gitignore`; source files and project configuration are maintained in the repository.
+The CMake build compiles the modular edition in `src/`; `MAIN.cpp` is kept at the repository root as a standalone single-file copy of the complete project. Build output and local dependency downloads are excluded by `.gitignore`; source files and project configuration are maintained in the repository.
 
 ## Testing
 
