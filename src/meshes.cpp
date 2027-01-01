@@ -13,6 +13,8 @@ Mesh makeCube() {
     return b.finish();
 }
 
+// Latitude/longitude sphere. The extra duplicated seam column
+// (segments + 1 vertices per ring) keeps UV interpolation continuous.
 Mesh makeSphere(float radius, int segments, int rings) {
     MeshBuilder b;
     segments = max(3, segments);
@@ -52,6 +54,8 @@ Mesh makePyramid() {
     return b.finish();
 }
 
+// Single quad facing +Z. Its UVs span (rx, ry), so the repeating cloth
+// texture tiles instead of stretching across large stages.
 Mesh makePlane(float rx, float ry) {
     MeshBuilder b;
     glm::vec3 n(0, 0, 1);
@@ -60,6 +64,8 @@ Mesh makePlane(float rx, float ry) {
     return b.finish();
 }
 
+// Closed cylinder along the Y axis: side quads wrap around the axis and
+// each cap is a triangle fan from the centre point on that axis.
 Mesh makeCylinder(int segments) {
     MeshBuilder b;
     segments = max(3, segments);

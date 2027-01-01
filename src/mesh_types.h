@@ -6,9 +6,9 @@
 #include "core_types.h"
 
 struct Vertex {
-    glm::vec3 Pos;
-    glm::vec3 Normal;
-    glm::vec2 UV;
+    glm::vec3 Pos;    // Position in the mesh's local space.
+    glm::vec3 Normal; // Surface normal, used by the lit shader for lighting.
+    glm::vec2 UV;     // Texture coordinates for the optional lit-shader texture.
 };
 
 // A triangulated mesh stored in a vertex array object for OpenGL 3.3 Core.
@@ -17,6 +17,8 @@ struct Mesh {
     vector<unsigned int> indices;
     GLuint VAO = 0, VBO = 0, EBO = 0;
 
+    // Uploads the CPU-side arrays to a VAO/VBO/EBO once. Calling build()
+    // again after the buffers exist is a no-op.
     void build() {
         if (VAO) return;
         glGenVertexArrays(1, &VAO);
@@ -74,6 +76,8 @@ struct MeshBuilder {
         indices.push_back(base + 2);
     }
 
+    // Splits a quad into the two triangles a-b-c and a-c-d, so vertices
+    // should be supplied in perimeter order.
     void quad(const Vertex& a, const Vertex& b, const Vertex& c, const Vertex& d) {
         tri(a, b, c);
         tri(a, c, d);
@@ -101,6 +105,7 @@ struct MeshBuilder {
         }
     }
 
+    // Copies the builder arrays into a Mesh and creates its GPU buffers.
     Mesh finish() {
         Mesh m;
         m.vertices = vertices;
