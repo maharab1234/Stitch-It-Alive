@@ -7,6 +7,8 @@
 
 GLuint g_texCloth = 0, g_texNoise = 0;
 
+// Uploads tightly packed RGB float pixels as a repeat-wrapped texture
+// with mipmaps, so the cloth does not shimmer when minified on screen.
 GLuint uploadTexture(const vector<PxF>& px, int size) {
     GLuint tex = 0;
     glGenTextures(1, &tex);
@@ -21,6 +23,7 @@ GLuint uploadTexture(const vector<PxF>& px, int size) {
     return tex;
 }
 
+// Generated at startup, so the project needs no image asset files.
 GLuint makeClothTexture() {
     const int N = 256;
     vector<PxF> px((size_t)N * N);
@@ -38,6 +41,8 @@ GLuint makeClothTexture() {
     return uploadTexture(px, N);
 }
 
+// Deterministic warm-grey noise (fixed seed) used to break up flat
+// colours on the 3D stage and celebration props.
 GLuint makeNoiseTexture() {
     const int N = 128;
     vector<PxF> px((size_t)N * N);

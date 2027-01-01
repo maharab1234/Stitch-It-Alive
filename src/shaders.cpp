@@ -7,6 +7,9 @@
 
 Shader g_lit, g_simple;
 
+// Lit 3D shader: a Blinn-Phong model (ambient + diffuse + specular).
+// The per-draw toggles in drawLit let the 1/2/3 lighting keys switch
+// each term on or off without recompiling the program.
 const char* LIT_VERT = R"(
 #version 330 core
 layout(location = 0) in vec3 aPos;
@@ -18,6 +21,7 @@ out vec2 vUV;
 void main() {
     vec4 world = uModel * vec4(aPos, 1.0);
     vWorldPos = world.xyz;
+    // Inverse-transpose keeps normals correct under non-uniform scale.
     vNormal = mat3(transpose(inverse(uModel))) * aNormal;
     vUV = aUV;
     gl_Position = uProj * uView * world;
@@ -53,6 +57,8 @@ void main() {
 }
 )";
 
+// Flat 2D shader used by the batched drawing code; colour and UVs are
+// packed per vertex by the batcher, so this program needs no lighting.
 const char* SIMPLE_VERT = R"(
 #version 330 core
 layout(location = 0) in vec2 aPos;
