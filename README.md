@@ -2,16 +2,12 @@
 
 Stitch It Alive! is an interactive Computer Graphics project inspired by Nakshi Kantha embroidery. The player guides a sewing needle along dashed stitch paths on a woven quilt. Completing five patterns activates animated 3D celebration scenes featuring a flower, fish, butterfly, heart, and bird.
 
-The project uses C++17, OpenGL 3.3 Core, GLFW, GLAD, GLM, and CMake. This package includes two source editions:
-
-- `MAIN.cpp` is the complete single-file application, including the camera helper. Use this file when one source file is required.
-- `src/` contains the same project organized into smaller modules for readability and maintenance.
+The project uses C++17, OpenGL 3.3 Core, GLFW, GLAD, GLM, and CMake. The source code lives in `src/`, organized into smaller modules for readability and maintenance.
 
 ## Source Structure
 
 ```text
 STITCH_IT_ALIVE/
-├── MAIN.cpp                   # Complete application in one source file
 ├── CMakeLists.txt
 ├── README.md
 ├── .gitignore
@@ -21,8 +17,6 @@ STITCH_IT_ALIVE/
 ├── tests/
 │   ├── undo_state_test.cpp    # Undo and snapshot tests
 │   └── championship_test.cpp  # Turn, scoring, winner, and total tests
-├── tools/
-│   └── make_single_file.py    # Rebuilds MAIN.cpp from src/
 └── src/
     ├── main.cpp                 # Application initialization and main loop
     ├── kantha_common.h          # Module interfaces and shared declarations
@@ -63,7 +57,7 @@ All libraries (GLFW, GLAD, GLM) are inside `external/`, so no internet or Python
 1. Install Visual Studio 2022 with **Desktop development with C++**.
 2. Extract the project, then use **File > Open > Folder** and pick `STITCH_IT_ALIVE`.
 3. Wait for CMake to finish (if it used an old cache: **Project > Delete Cache and Reconfigure**).
-4. Choose `stitch_it_alive.exe` or `stitch_it_alive_single.exe` as the startup item and press **F5**.
+4. Choose `stitch_it_alive.exe` as the startup item and press **F5**.
 
 From a Developer PowerShell:
 
@@ -73,8 +67,6 @@ cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 .\build\Release\stitch_it_alive.exe
 ```
-
-`MAIN.cpp` is generated from `src/`. Edit `src/`, then run `python tools/make_single_file.py`.
 
 ## Championship
 
