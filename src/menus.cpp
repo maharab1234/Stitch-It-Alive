@@ -6,6 +6,8 @@
 #include "kantha_common.h"
 
 namespace {
+// Shared cloth background for the menu screens. The UVs repeat the
+// woven texture (6 by 3.4 tiles) instead of stretching one copy.
 void clothBackdrop() {
     bQuadUV({-6.4f, -3.6f}, {6.4f, -3.6f}, {6.4f, 3.6f}, {-6.4f, 3.6f},
             {0, 0}, {6, 0}, {6, 3.4f}, {0, 3.4f}, glm::vec4(1.0f));

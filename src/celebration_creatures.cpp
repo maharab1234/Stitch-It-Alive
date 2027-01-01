@@ -5,6 +5,9 @@
 
 #include "kantha_common.h"
 
+// Creature celebrations, like the nature scenes, are driven only by
+// elapsed time t: hover, flap, and beat frequencies stay in sync even
+// when the frame rate changes.
 void drawAliveButterfly(float t) {
     if (!g_lit.ID) return;
     glm::mat4 M = g_sceneXform;
@@ -40,7 +43,8 @@ void drawAliveHeart(float t) {
         drawSceneGround();
         drawBlobShadow(0.0f, 0.0f, 2.4f, 1.8f);
     }
-    // Double-beat pulse scales the whole heart smoothly.
+    // Double-beat pulse: two Gaussian bumps per cycle (a strong beat
+    // followed by a weaker one) scale the whole heart smoothly.
     float beat = fmodf(t * 1.2f, 1.0f);
     float pulse = 1.0f + 0.10f * expf(-powf((beat - 0.18f) * 9.0f, 2.0f))
                         + 0.06f * expf(-powf((beat - 0.42f) * 9.0f, 2.0f));
@@ -70,7 +74,8 @@ void drawAliveBird(float t) {
     drawShape(g_pyramid, bird, {1.22f, 0.36f, 0}, -PI * 0.5f, {0.28f, 0.28f, 0.22f}, gold);
     drawShape(g_sphere, bird, {0.92f, 0.52f, 0.28f}, 0, glm::vec3(0.07f), {0.08f, 0.07f, 0.07f});
     drawShape(g_sphere, bird, {0.92f, 0.52f, -0.28f}, 0, glm::vec3(0.07f), {0.08f, 0.07f, 0.07f});
-    // Wings flap up and down; tail feathers fan out behind.
+    // Wings flap up and down on both sides together; the tail pyramid
+    // behind the body is drawn once below as a fanned gold feather.
     float flap = 0.55f * sinf(t * 6.0f);
     for (int side = -1; side <= 1; side += 2)
         drawShape(g_plane, bird * Rzm(side * flap) * Tm(-0.08f, 0.18f, side * 0.42f)

@@ -5,6 +5,8 @@
 
 #include "kantha_common.h"
 
+// Draws one mesh with the lit shader. Every uniform is set here so a
+// caller only supplies the model matrix, tint, texture, and shininess.
 void drawLit(const Mesh& mesh, const glm::mat4& model, const glm::vec3& tint,
              GLuint tex, float specular) {
     if (!g_lit.ID) return;
@@ -29,6 +31,8 @@ void drawLit(const Mesh& mesh, const glm::mat4& model, const glm::vec3& tint,
     mesh.draw();
 }
 
+// Convenience wrapper used by the animated scenes: composes
+// parent * translate * rotateZ * scale, in that order, then draws lit.
 void drawShape(const Mesh& shape, glm::mat4 parentTrans, glm::vec3 pos, float rotZ,
                glm::vec3 sc, glm::vec3 color) {
     glm::mat4 model = parentTrans * Tm3(pos) * Rzm(rotZ) * Sm(sc.x, sc.y, sc.z);
@@ -69,6 +73,8 @@ void drawBoard3D() {
     g_proj = boardProj();
     g_camPos = board_camera.Position;
 
+    // The board uses its own perspective camera; the previous camera
+    // state is restored at the end of this function.
     glm::vec3 wood(0.42f, 0.22f, 0.17f);
     glm::vec3 gold(0.91f, 0.70f, 0.29f);
     // Raised frame rails around the cloth, protruding towards the viewer (+Z).

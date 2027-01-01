@@ -6,6 +6,10 @@
 
 #include "kantha_common.h"
 
+// Every animation in the celebration scenes is a pure function of the
+// elapsed time t (sine waves and smoothstep), never accumulated state.
+// That keeps each creature's pose stable regardless of frame rate.
+
 // Shared sparkling thread motes drifting above the celebration stage.
 void drawCelebrationParticles(float t) {
     if (!g_sceneDecor || !g_lit.ID) return;
@@ -39,7 +43,8 @@ void drawAliveFlower(float t) {
     drawShape(g_sphere, M * Tm(0, 0.85f, 0) * Rzm(sway), {0.50f, 0, 0}, 0,
               {0.50f, 0.15f, 0.25f}, {0.30f, 0.68f, 0.32f});
 
-    // Petals bloom out from the bud as time passes.
+    // Petals bloom out from the bud over roughly the first 2.2 seconds,
+    // then stay open while the head keeps swaying and slowly turning.
     float bloom = 0.28f + 0.72f * smoothstepf(t / 2.2f);
     glm::vec3 center(sway * 2.0f, 2.30f + 0.06f * sinf(t * 2.0f), 0.0f);
     glm::mat4 head = M * Tm3(center) * Rxm(0.35f + 0.10f * sinf(t)) * Rzm(t * 0.25f);
@@ -98,6 +103,9 @@ void drawAliveKantha(float t) {
     for (int i = -1; i <= 1; i += 2)
         drawShape(g_cube, outer, {i * 7.2f, 0.35f, 0}, 0, {0.22f, 0.9f, 0.22f}, {0.48f, 0.20f, 0.16f});
 
+    // Each nested scene draws into its own scaled copy of the shared
+    // scene transform; decor is disabled so only one ground, shadow,
+    // and particle set is drawn for the whole tableau.
     auto nested = [&](glm::mat4 placement, float scale, void (*scene)(float)) {
         glm::mat4 saved = g_sceneXform;
         g_sceneXform = saved * placement * Sm(scale);
