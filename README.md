@@ -256,6 +256,7 @@ Remaining project modules (Member 2):
 | `src/celebration_creatures.cpp` | Butterfly, heart and bird celebration scenes |
 | `src/celebration_screen.cpp` | Celebration background and result overlay |
 | `src/kit_corner.cpp` | Animated 3D sewing-kit corner on the menu |
+| `MAIN.cpp` | Complete single-file edition of the project |
 
 Build support files:
 
