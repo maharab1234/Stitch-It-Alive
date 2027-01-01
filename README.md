@@ -245,8 +245,8 @@ Build support files:
 
 | Member | Responsibility |
 |---|---|
-| Member 1 | Sewing gameplay: 2D board, needle, stitches, undo, practice levels, scoring and championship |
-| Member 2 | 3D scenes, celebration screens, menus and HUD |
+| Member 1 — Maharab Hasan Touhid | Sewing gameplay: 2D board, needle, stitches, undo, practice levels, scoring and championship |
+| Member 2 — Mirza Jannatul Ferdous | 3D scenes, celebration screens, menus and HUD |
 
-Member 1 — Maharab Hasan: sewing gameplay (2D board, needle, levels, championship).
-- Member 2: 3D world - meshes, shaders, textures, celebrations, menus
+Member 1 — Maharab Hasan Touhid: sewing gameplay (2D board, needle, levels, championship).
+- Member 2 — Mirza Jannatul Ferdous: 3D world - meshes, shaders, textures, celebrations, menus
