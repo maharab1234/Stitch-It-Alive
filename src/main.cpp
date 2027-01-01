@@ -6,6 +6,8 @@
 #include "kantha_common.h"
 
 namespace {
+// Builds every GPU resource once at startup: shaders, the 2D batch
+// buffers, both procedural textures, and all primitive meshes.
 bool initGLResources() {
     if (!g_lit.compile(LIT_VERT, LIT_FRAG)) return false;
     if (!g_simple.compile(SIMPLE_VERT, SIMPLE_FRAG)) return false;
@@ -87,6 +89,7 @@ int main() {
     Screen lastScreen = g_screen;
     while (!glfwWindowShouldClose(g_window)) {
         double now = glfwGetTime();
+        // Clamping dt keeps a long frame from teleporting the needle.
         float dt = (float)min(now - prev, 0.05);
         prev = now;
         g_tNow += dt;
