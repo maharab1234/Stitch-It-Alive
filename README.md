@@ -273,3 +273,24 @@ Build support files:
 
 Member 1 — Maharab Hasan Touhid: sewing gameplay (2D board, needle, levels, championship).
 - Member 2 — Mirza Jannatul Ferdous: 3D world - meshes, shaders, textures, celebrations, menus
+
+## Git Branch and Pull Request Workflow
+
+This project is maintained with one main branch and two member branches:
+
+| Branch | Responsibility |
+|---|---|
+| `main` | Stable, reviewed project version. Do not commit directly to this branch. |
+| `feature/sewing-gameplay` | Member 1 — sewing gameplay, 2D board, needle, stitches, undo, practice levels, scoring and championship. |
+| `feature/3d-world` | Member 2 — 3D world, meshes, shaders, textures, celebration scenes, menus and HUD. |
+
+### Team contribution workflow
+
+1. Start from the latest `main` before beginning a task.
+2. Member 1 commits and pushes sewing-gameplay changes to `feature/sewing-gameplay`.
+3. Member 2 commits and pushes 3D-world changes to `feature/3d-world`.
+4. Each member opens a Pull Request from their own branch into `main`.
+5. Review the changed files and run the build/tests before merging.
+6. After a Pull Request is merged, both members update their feature branches from the latest `main` before starting the next task.
+
+Coordinate changes to shared headers and shared state between both members to avoid conflicting edits.
